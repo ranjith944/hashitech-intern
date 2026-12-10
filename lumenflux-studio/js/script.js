@@ -282,7 +282,103 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. PORTFOLIO CATEGORY FILTERING & CASE STUDY MODAL
+     5. PREMIUM POINTER MOTION
+     ------------------------------------------------------------------------ */
+  function initPremiumMotion() {
+    if (prefersReducedMotion || !window.matchMedia("(pointer: fine)").matches) return;
+
+    const cursor = document.createElement("div");
+    cursor.className = "studio-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    cursor.innerHTML = '<span class="studio-cursor__dot"></span><span class="studio-cursor__label">VIEW</span>';
+    document.body.appendChild(cursor);
+    document.body.classList.add("has-studio-cursor");
+
+    const stage = document.querySelector(".hero-stage");
+    const stageFrame = stage && stage.querySelector(".hero-stage__frame");
+    const pointer = { x: -100, y: -100, currentX: -100, currentY: -100 };
+    const tilt = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    let frameId = 0;
+    let previousTime = 0;
+
+    const tick = (time) => {
+      frameId = 0;
+      const dt = Math.min((time - (previousTime || time)) / 1000, 0.05);
+      previousTime = time;
+      const cursorEase = 1 - Math.exp(-16 * dt);
+      const stageEase = 1 - Math.exp(-8 * dt);
+
+      pointer.currentX += (pointer.x - pointer.currentX) * cursorEase;
+      pointer.currentY += (pointer.y - pointer.currentY) * cursorEase;
+      cursor.style.setProperty("--cursor-x", `${pointer.currentX}px`);
+      cursor.style.setProperty("--cursor-y", `${pointer.currentY}px`);
+
+      tilt.x += (tilt.targetX - tilt.x) * stageEase;
+      tilt.y += (tilt.targetY - tilt.y) * stageEase;
+      if (stageFrame) {
+        stageFrame.style.setProperty("--stage-tilt-x", `${tilt.x.toFixed(2)}deg`);
+        stageFrame.style.setProperty("--stage-tilt-y", `${tilt.y.toFixed(2)}deg`);
+      }
+
+      const cursorSettled =
+        Math.abs(pointer.x - pointer.currentX) < 0.1 &&
+        Math.abs(pointer.y - pointer.currentY) < 0.1;
+      const stageSettled =
+        Math.abs(tilt.targetX - tilt.x) < 0.02 &&
+        Math.abs(tilt.targetY - tilt.y) < 0.02;
+      if (!cursorSettled || !stageSettled) frameId = window.requestAnimationFrame(tick);
+    };
+
+    const requestMotionFrame = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(tick);
+    };
+
+    document.addEventListener("pointermove", (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+
+      const interactive = event.target instanceof Element
+        ? event.target.closest("a, button, [role='button'], .project-card")
+        : null;
+      const textEntry = event.target instanceof Element
+        ? event.target.closest("input, textarea, select, [contenteditable='true']")
+        : null;
+      cursor.classList.toggle("is-action", Boolean(interactive));
+      cursor.classList.toggle("is-hidden", Boolean(textEntry));
+      const label = cursor.querySelector(".studio-cursor__label");
+      if (label) {
+        label.textContent = interactive && interactive.closest(".project-card") ? "VIEW" : "OPEN";
+      }
+
+      if (stage && stageFrame && stage.contains(event.target)) {
+        const rect = stage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        tilt.targetX = -y * 7;
+        tilt.targetY = x * 9;
+        stageFrame.style.setProperty("--stage-light-x", `${((x + 0.5) * 100).toFixed(1)}%`);
+        stageFrame.style.setProperty("--stage-light-y", `${((y + 0.5) * 100).toFixed(1)}%`);
+      } else {
+        tilt.targetX = 0;
+        tilt.targetY = 0;
+      }
+      requestMotionFrame();
+    }, { passive: true });
+
+    document.addEventListener("pointerdown", () => cursor.classList.add("is-pressed"));
+    document.addEventListener("pointerup", () => cursor.classList.remove("is-pressed"));
+    document.addEventListener("pointerleave", (event) => {
+      if (event.target === document.documentElement) {
+        pointer.x = -100;
+        pointer.y = -100;
+        cursor.classList.remove("is-action");
+        requestMotionFrame();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. PORTFOLIO CATEGORY FILTERING & CASE STUDY MODAL
      ------------------------------------------------------------------------ */
   function initPortfolio(openBriefModal) {
     const filterTabs = Array.from(document.querySelectorAll("[data-filter]"));
@@ -707,6 +803,7 @@
     initActiveNav();
     initMobileDrawer();
     initRevealsAndCounters();
+    initPremiumMotion();
     const openBriefModal = initModalsAndForms();
     initPortfolio(openBriefModal);
     initFaqAccordion();

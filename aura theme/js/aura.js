@@ -15,7 +15,6 @@
 
   var root = document.documentElement;
   var STORAGE_KEY = "aura-theme";
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---- Mode toggle ------------------------------------------------------ */
   function currentTheme() {
@@ -104,7 +103,7 @@
   function initReveal() {
     var items = document.querySelectorAll(".reveal");
     if (!items.length) return;
-    if (reduceMotion || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
       items.forEach(function (el) { el.classList.add("is-visible"); });
       return;
     }
@@ -119,7 +118,7 @@
   /* ---- Count-up numbers ------------------------------------------------- */
   function initCounters() {
     var counters = document.querySelectorAll("[data-count]");
-    if (!counters.length || reduceMotion || !("IntersectionObserver" in window)) return;
+    if (!counters.length || !("IntersectionObserver" in window)) return;
     function run(el) {
       var target = parseFloat(el.getAttribute("data-count"));
       if (isNaN(target)) return;
@@ -165,4 +164,69 @@
     setTheme: function (theme) { applyTheme(theme === "dark" ? "dark" : "light", true); },
     getTheme: currentTheme
   };
+})();
+
+/* AURA ADD-ON: moving letters */
+(function () {
+  "use strict";
+
+  function splitText(el, mode) {
+    var label = el.textContent.replace(/\s+/g, " ").trim();
+    if (!label || el.classList.contains("is-split")) return;
+    var index = 0;
+    var stage = document.createElement("span");
+    stage.setAttribute("aria-hidden", "true");
+    while (el.firstChild) stage.appendChild(el.firstChild);
+    function makeChar(text) {
+      var c = document.createElement("span");
+      c.className = "char";
+      c.style.setProperty("--i", String(index++));
+      c.textContent = text;
+      return c;
+    }
+    function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 1) { walk(child); return; }
+        if (child.nodeType !== 3) return;
+        var frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+          var word = document.createElement("span");
+          word.className = "word";
+          if (mode === "words") word.appendChild(makeChar(part));
+          else Array.from(part).forEach(function (letter) { word.appendChild(makeChar(letter)); });
+          frag.appendChild(word);
+        });
+        node.replaceChild(frag, child);
+      });
+    }
+    walk(stage);
+    if (el.getAttribute("aria-hidden") !== "true") {
+      var copy = document.createElement("span");
+      copy.className = "visually-hidden";
+      copy.textContent = label;
+      el.appendChild(copy);
+    }
+    el.appendChild(stage);
+    el.classList.add("is-split");
+  }
+
+  function initLetters() {
+    document.querySelectorAll("[data-wave]").forEach(function (el) { splitText(el, "chars"); });
+    var items = document.querySelectorAll("[data-split]");
+    if (!items.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.2 });
+    items.forEach(function (el) {
+      splitText(el, el.getAttribute("data-split") === "words" ? "words" : "chars");
+      io.observe(el);
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initLetters);
+  else initLetters();
 })();

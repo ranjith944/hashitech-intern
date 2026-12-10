@@ -80,7 +80,8 @@ From your own script: `Aura.setTheme("dark")`, `Aura.getTheme()`.
 | `data-year`         | Current year                                       |
 
 Without `aura.js` the page still shows everything; only the mode toggle, the mobile
-menu and the motion are lost. Visitors who prefer reduced motion get no animation.
+menu and the motion are lost. Motion animations play even when the visitor's system
+prefers reduced motion.
 
 ## Before you publish
 

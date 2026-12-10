@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aura theme reference — colours, type, buttons and components</title>
+  <meta name="description" content="A complete reference page for the Aura theme: tokens, typography, buttons, components, forms and layout patterns.">
+  <meta property="og:title" content="Aura theme reference — colours, type, buttons and components">
+  <meta property="og:description" content="A complete reference page for the Aura theme: tokens, typography, buttons, components, forms and layout patterns.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12302B">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Sets the colour mode before first paint, so the page never flashes. -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add("js");
+      try { t = localStorage.getItem("aura-theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/aura.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="container nav__inner">
+      <a class="brand" href="index.html" aria-label="Aura home"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="10" r="5" fill="#F2552C"/></svg><span>Aura</span></a>
+      <nav class="nav__links" aria-label="Main"><a href="#colours">Colours</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#components">Components</a><a href="#forms">Forms</a><a href="#layout">Layout</a></nav>
+      <div class="nav__actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="btn btn--sm nav__cta" href="index.html">View landing page<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <button class="icon-btn nav__burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav__panel" id="nav-panel">
+      <a href="#colours">Colours</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#components">Components</a><a href="#forms">Forms</a><a href="#layout">Layout</a>
+      <a class="btn btn--block" href="index.html">View landing page<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section hero" style="padding-bottom: 40px">
+      <div class="container stack stack--lg enter">
+        <p class="eyebrow">Aura theme reference</p>
+        <h1>Every piece of <span class="mark">Aura</span>, on one page</h1>
+        <p class="lead">Copy any block from this page into your own. Everything is styled by <code>css/aura.css</code>; the mode toggle and small motion come from <code>js/aura.js</code>.</p>
+        <div class="toc"><a href="#colours">Colours</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#components">Components</a><a href="#forms">Forms</a><a href="#layout">Layout</a><a href="index.html">Back to the landing page</a></div>
+      </div>
+    </section>
+
+    <!-- Colours -->
+    <section class="section" id="colours">
+      <div class="container">
+        <div class="section-head"><div class="stack"><p class="eyebrow">01 Colours</p><h2>Pine, bone, citron, ember</h2></div><p class="lead">Four brand colours and five roles. Use the roles in your own CSS so both modes keep working. Try the toggle in the top bar.</p></div>
+        <div class="swatches"><div class="swatch"><div class="swatch__chip" style="background: var(--aura-pine)"></div><div class="swatch__meta"><b>Pine</b><code>--aura-pine</code><code>#12302B</code></div></div><div class="swatch"><div class="swatch__chip" style="background: var(--aura-citron)"></div><div class="swatch__meta"><b>Citron</b><code>--aura-citron</code><code>#D6EE4B</code></div></div><div class="swatch"><div class="swatch__chip" style="background: var(--aura-ember)"></div><div class="swatch__meta"><b>Ember</b><code>--aura-ember</code><code>#F2552C</code></div></div><div class="swatch"><div class="swatch__chip" style="background: var(--aura-bone)"></div><div class="swatch__meta"><b>Bone</b><code>--aura-bone</code><code>#F3F0E7</code></div></div><div class="swatch"><div class="swatch__chip" style="background: var(--aura-bg)"></div><div class="swatch__meta"><b>Background</b><code>--aura-bg</code><code>flips in dark</code></div></div><div class="swatch"><div class="swatch__chip" style="background: var(--aura-surface)"></div><div class="swatch__meta"><b>Surface</b><code>--aura-surface</code><code>flips in dark</code></div></div><div class="swatch"><div class="swatch__chip" style="background: var(--aura-surface-2)"></div><div class="swatch__meta"><b>Surface 2</b><code>--aura-surface-2</code><code>flips in dark</code></div></div><div class="swatch"><div class="swatch__chip" style="background: var(--aura-ink)"></div><div class="swatch__meta"><b>Ink</b><code>--aura-ink</code><code>flips in dark</code></div></div><div class="swatch"><div class="swatch__chip" style="background: var(--aura-ink-soft)"></div><div class="swatch__meta"><b>Ink soft</b><code>--aura-ink-soft</code><code>flips in dark</code></div></div></div>
+        <div class="mt-3"><pre class="code"><code>.my-box {
+  background: var(--aura-surface);
+  color: var(--aura-ink);
+  border: 1px solid var(--aura-line);
+  border-radius: var(--aura-radius);
+}</code></pre></div>
+      </div>
+    </section>
+
+    <!-- Type -->
+    <section class="section section--surface" id="type">
+      <div class="container">
+        <div class="section-head"><div class="stack"><p class="eyebrow">02 Type</p><h2>Bricolage Grotesque and Instrument Sans</h2></div><p class="lead">Headings use the display face with tight tracking. Body copy stays at a comfortable 17px.</p></div>
+        <div class="specimen" style="gap: 0">
+          <div class="type-row"><code>h1 / .h1</code><p class="h1">Ambitious brands</p></div>
+          <div class="type-row"><code>h2 / .h2</code><p class="h2">Turning ideas into outcomes</p></div>
+          <div class="type-row"><code>h3 / .h3</code><p class="h3">Brand identity</p></div>
+          <div class="type-row"><code>h4 / .h4</code><p class="h4">Support and growth</p></div>
+          <div class="type-row"><code>.lead</code><p class="lead">We create modern websites that strengthen your image and attract clients.</p></div>
+          <div class="type-row"><code>p</code><p>Fast, responsive and conversion-focused websites for modern businesses. Every screen has a clear purpose.</p></div>
+          <div class="type-row"><code>.small .muted</code><p class="small muted">A standard project usually takes 2 to 4 weeks.</p></div>
+          <div class="type-row"><code>.eyebrow</code><p class="eyebrow">Strategy / Design / Technology</p></div>
+          <div class="type-row"><code>.mark</code><p class="h3">A highlight for <span class="mark">two or three words</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="section" id="buttons">
+      <div class="container">
+        <div class="section-head"><div class="stack"><p class="eyebrow">03 Buttons</p><h2>Buttons that fill from below</h2></div><p class="lead">Hover or focus a button: a second colour rises through it and the arrow turns. One primary button per screen.</p></div>
+        <div class="grid grid--2">
+          <div class="specimen">
+            <p class="label">Variants</p>
+            <div class="cluster">
+              <a class="btn" href="#buttons">Primary<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+              <a class="btn btn--ink" href="#buttons">Ink<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+              <a class="btn btn--ember" href="#buttons">Ember<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+              <a class="btn btn--ghost" href="#buttons">Ghost</a>
+            </div>
+            <p class="label">Sizes</p>
+            <div class="cluster">
+              <a class="btn btn--sm" href="#buttons">Small<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+              <a class="btn" href="#buttons">Default<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+              <a class="btn btn--lg" href="#buttons">Large<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            </div>
+            <p class="label">Without arrow, disabled, text link, icon</p>
+            <div class="cluster">
+              <button class="btn" type="button">Plain button</button>
+              <button class="btn btn--ink" type="button" disabled>Disabled</button>
+              <a class="btn-link" href="#buttons">Text link <span aria-hidden="true">→</span></a>
+              <button class="icon-btn" type="button" aria-label="Example icon button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            </div>
+          </div>
+          <div class="section--pine specimen" style="border-color: transparent">
+            <p class="label">On pine (<code>.section--pine</code>)</p>
+            <div class="cluster">
+              <a class="btn" href="#buttons">Primary<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+              <a class="btn btn--ink" href="#buttons">Ink<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+              <a class="btn btn--ghost" href="#buttons">Ghost</a>
+            </div>
+            <a class="btn btn--block" href="#buttons">Full width (.btn--block)<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <p class="small muted">Inside a pine section the button colours adjust by themselves.</p>
+          </div>
+        </div>
+        <div class="mt-3"><pre class="code"><code>&lt;a class=&quot;btn&quot; href=&quot;#contact&quot;&gt;
+  Start a project
+  &lt;span class=&quot;btn__icon&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;
+         stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 8h10M9 4l4 4-4 4&quot;/&gt;&lt;/svg&gt;
+  &lt;/span&gt;
+&lt;/a&gt;
+
+&lt;a class=&quot;btn btn--ghost&quot; href=&quot;#team&quot;&gt;Meet the team&lt;/a&gt;
+&lt;!-- variants: btn--ink  btn--ember  btn--ghost   sizes: btn--sm  btn--lg   width: btn--block --&gt;</code></pre></div>
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section class="section section--surface" id="components">
+      <div class="container stack stack--lg" style="justify-items: stretch">
+        <div class="section-head" style="margin-bottom: 0"><div class="stack"><p class="eyebrow">04 Components</p><h2>The building blocks</h2></div><p class="lead">Stats, cards, project tiles, service rows, quotes, an accordion, lists, badges and avatars.</p></div>
+
+        <div class="stack" style="justify-items: stretch"><p class="label">Stats (<code>.stats</code>, numbers count up with <code>data-count</code>)</p>
+          <div class="stats">
+            <div class="stat"><p class="stat__value"><span data-count="2000">2000</span><em>+</em></p><p class="stat__label">Projects delivered</p></div>
+            <div class="stat"><p class="stat__value"><span data-count="10">10</span><em>+</em></p><p class="stat__label">Years of experience</p></div>
+            <div class="stat"><p class="stat__value"><span data-count="800">800</span><em>+</em></p><p class="stat__label">Product hours</p></div>
+            <div class="stat"><p class="stat__value"><span data-count="150">150</span><em>M+</em></p><p class="stat__label">Client revenue generated</p></div>
+          </div>
+        </div>
+
+        <div class="stack" style="justify-items: stretch"><p class="label">Cards (<code>.card</code>, <code>.card--hover</code>, <code>.card--citron</code>, <code>.card--pine</code>)</p>
+          <div class="grid grid--3">
+            <article class="card card--hover"><span class="badge">Default</span><h3>UX/UI design</h3><p class="muted">Modern and functional design tailored to your brand.</p><a class="btn-link" href="#components" style="justify-self: start">Learn more <span aria-hidden="true">→</span></a></article>
+            <article class="card card--citron card--hover"><span class="badge badge--pine">Citron</span><h3>Websites</h3><p class="muted">Fast, responsive and conversion-focused websites.</p></article>
+            <article class="card card--pine card--hover"><span class="badge badge--citron">Pine</span><h3>Brand identity</h3><p class="muted">A consistent visual identity that builds trust.</p></article>
+          </div>
+        </div>
+
+        <div class="stack" style="justify-items: stretch"><p class="label">Project tiles (<code>.project</code>) and a photo frame (<code>.frame</code>)</p>
+          <div class="grid grid--2">
+            <article class="project"><img src="assets/images/project-laptop.webp" alt="Laptop showing a website project" width="1200" height="900" loading="lazy" decoding="async"><div class="project__body"><h3 class="project__title">A premium brand with a new website</h3><span class="project__tag">Website</span></div></article>
+            <article class="project"><img src="assets/images/project-building.webp" alt="Modern building used as a project example" width="1200" height="900" loading="lazy" decoding="async"><div class="project__body"><h3 class="project__title">A new identity for an ambitious brand</h3><span class="project__tag">Identity</span></div></article>
+          </div>
+        </div>
+
+        <div class="stack" style="justify-items: stretch"><p class="label">Service rows (<code>.services</code>)</p>
+          <div class="services">
+            <article class="service"><span class="service__num">01.</span><h3>UX/UI design</h3><p>We create experiences that feel intuitive and support business goals.</p></article>
+            <article class="service"><span class="service__num">02.</span><h3>Websites</h3><p>Every screen has a clear purpose.</p></article>
+          </div>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="stack" style="justify-items: stretch"><p class="label">Accordion (native <code>&lt;details&gt;</code>, works without JavaScript)</p>
+            <div class="accordion">
+              <details name="sample-faq" open><summary>Will the website work well on mobile?<span class="accordion__icon" aria-hidden="true"></span></summary><p class="accordion__body">Yes. We design for phones, tablets and desktops from the start.</p></details>
+              <details name="sample-faq"><summary>Can I edit the website after launch?<span class="accordion__icon" aria-hidden="true"></span></summary><p class="accordion__body">Yes. We structure the project so the most important content can be updated easily.</p></details>
+            </div>
+          </div>
+          <div class="stack" style="justify-items: stretch"><p class="label">Quote (<code>.card.quote</code>)</p>
+            <figure class="card quote" style="background: var(--aura-bg)">
+              <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+              <blockquote>The process was focused, efficient and very well guided.</blockquote>
+              <figcaption><span class="avatar avatar--sm">LU</span><div><b>Marketing lead</b><span>LUMI</span></div></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="stack" style="justify-items: stretch"><p class="label">Arrow list (<code>.arrow-list</code>)</p><ul class="arrow-list"><li>Strategic thinking</li><li>Tailored approach</li><li>Real support</li></ul></div>
+          <div class="stack"><p class="label">Badges (<code>.badge</code>)</p><div class="cluster"><span class="badge">Default</span><span class="badge badge--citron">Citron</span><span class="badge badge--pine">Pine</span><span class="badge badge--ember">Ember</span><span class="badge badge--outline">Outline</span></div></div>
+          <div class="stack"><p class="label">Avatars (<code>.avatars</code>)</p><div class="avatars"><span class="avatar">AK</span><span class="avatar avatar--citron">ML</span><span class="avatar avatar--ember">JS</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forms -->
+    <section class="section" id="forms">
+      <div class="container split split--aside">
+        <div class="stack"><p class="eyebrow">05 Forms</p><h2>Form fields</h2><p class="lead">This form is a styling sample and sends nothing. Point its <code>action</code> at your own form service before you use it.</p></div>
+        <form class="specimen" action="#forms" onsubmit="return false" aria-label="Sample form">
+          <div class="grid grid--2">
+            <div class="field"><label for="f-name">Name</label><input class="input" id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name"></div>
+            <div class="field"><label for="f-email">Email</label><input class="input" id="f-email" name="email" type="email" placeholder="you@company.com" autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="f-service">Service</label><select class="select" id="f-service" name="service"><option>UX/UI design</option><option>Websites</option><option>Brand identity</option><option>Support and growth</option></select></div>
+          <div class="field"><label for="f-msg">Project</label><textarea class="textarea" id="f-msg" name="message" placeholder="Tell us about the brand and its goals"></textarea><span class="field__hint">A few sentences are enough to start.</span></div>
+          <label class="check"><input type="checkbox" name="updates" checked> Send me the short handover guide</label>
+          <button class="btn" type="submit" style="justify-self: start">Start a project<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Layout -->
+    <section class="section section--pine" id="layout">
+      <div class="container">
+        <div class="section-head"><div class="stack"><p class="eyebrow">06 Layout</p><h2>Page skeleton</h2></div><p class="lead">Every section is a <code>.section</code> with one <code>.container</code> inside, so left and right edges always line up.</p></div>
+        <pre class="code"><code>&lt;section class=&quot;section section--screen section--surface&quot; id=&quot;work&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;section-head reveal&quot;&gt;
+      &lt;h2&gt;Heading&lt;/h2&gt;
+      &lt;p class=&quot;lead&quot;&gt;One or two plain sentences.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grid grid--3&quot;&gt; ... &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- Section looks:  (none) = page background   section--surface = lighter   section--pine = dark green
+     section--screen = fills one screen on desktop
+     Layout helpers:  split  split--even  split--aside  grid grid--2|3|4  stack  cluster
+     Motion:          reveal (on scroll)   enter + unveil (hero, on load)   data-count=&quot;2000&quot; --&gt;</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing" id="contact">
+    <div class="container closing__inner">
+      <div class="closing__cta reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Build your next page with Aura</h2>
+        <div class="cluster">
+          <a class="btn btn--lg" href="mailto:hello@example.com?subject=New%20project">Start a project<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+          <a class="btn btn--lg btn--ghost" href="index.html">Back to the landing page</a>
+        </div>
+      </div>
+      <div class="closing__bar">
+        <a class="brand" href="#top" aria-label="Back to top"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="10" r="5" fill="#F2552C"/></svg><span>Aura</span></a>
+        <nav aria-label="Footer"><a href="#colours">Colours</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#components">Components</a><a href="#forms">Forms</a><a href="#layout">Layout</a><a href="index.html">Landing page</a></nav>
+        <p>&copy; <span data-year>2026</span> Aura. Strategy / Design / Technology.</p>
+      </div>
+      <p class="closing__word" aria-hidden="true">Aura</p>
+    </div>
+  </footer>
+
+  <script src="js/aura.js" defer></script>
+</body>
+</html>

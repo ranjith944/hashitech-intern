@@ -22,11 +22,13 @@ lumenflux-studio/
 ## Features Included
 
 - **Glassmorphic Adaptive Navigation**: Sticky header with scroll progress bar, active-section scroll spy, and keyboard-accessible mobile drawer.
-- **Aurora Hero Showcase**: Animated gradient orbs, bespoke 3D glass sculpture artwork, floating studio highlights, and dual CTAs.
+- **Editorial Studio Theme**: Warm paper grain, cobalt-and-amber accents, refined gradients, and tactile, high-contrast buttons.
+- **Kinetic Hero Showcase**: Animated aurora, bespoke 3D glass sculpture artwork, cursor-reactive lighting and tilt, and floating studio highlights.
 - **Trusted Brands & Animated Statistics**: Partner logo strip transitioning into IntersectionObserver-driven count-up statistic cards.
 - **Filterable Selected Work**: Category tabs (`All Work`, `UI/UX`, `Branding`, `Web & 3D`), asymmetric bento layout, image zoom, and interactive case-study modal previews.
 - **Services & Creative Team**: Color-coded capability cards linked directly to the project inquiry modal, paired with founding principal portraits and studio lab pods.
 - **Accessible FAQ & Interactive Testimonials**: Smooth grid-row accordion with arrow-key navigation plus a responsive, swipe-enabled testimonial slider.
+- **Premium Motion System**: Mask-led section reveals and a custom action cursor on fine pointers, with reduced-motion and touch fallbacks.
 - **Project Inquiry Modal & Footer Dispatch**: Interactive brief form with service selection chips, clipboard email copy button, newsletter validation, and back-to-top control.
 
 ## Running Locally
