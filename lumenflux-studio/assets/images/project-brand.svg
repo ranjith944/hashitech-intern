@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bgBrand" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="55%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glowPurple" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(420 340) rotate(35) scale(520 420)">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCoral" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(840 580) rotate(-20) scale(460 360)">
+      <stop offset="0%" stop-color="#FF6B4A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FF6B4A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="monolith" x1="250" y1="180" x2="620" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="55%" stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <linearGradient id="coralCard" x1="560" y1="360" x2="960" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7F5C"/>
+      <stop offset="100%" stop-color="#FF5436"/>
+    </linearGradient>
+    <linearGradient id="discGrad" x1="680" y1="160" x2="920" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#B8FF3C"/>
+    </linearGradient>
+    <filter id="softShadow" x="150" y="120" width="900" height="700" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="32" stdDeviation="28" flood-color="#050814" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bgBrand)"/>
+  <rect width="1200" height="900" fill="url(#glowPurple)"/>
+  <rect width="1200" height="900" fill="url(#glowCoral)"/>
+
+  <!-- Architectural brand grid lines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <line x1="150" y1="0" x2="150" y2="900"/>
+    <line x1="600" y1="0" x2="600" y2="900"/>
+    <line x1="1050" y1="0" x2="1050" y2="900"/>
+    <line x1="0" y1="225" x2="1200" y2="225"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="675" x2="1200" y2="675"/>
+    <circle cx="600" cy="450" r="300"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <!-- Tactile lavender monolith packaging box -->
+    <rect x="260" y="170" width="350" height="500" rx="28" fill="url(#monolith)"/>
+    <rect x="284" y="194" width="302" height="452" rx="18" stroke="#7C3AED" stroke-opacity="0.22" stroke-width="1.5"/>
+    <!-- Brand monogram mark on monolith -->
+    <circle cx="435" cy="340" r="64" fill="#0F172A"/>
+    <path d="M408 308H426V356H466V374H408V308Z" fill="#EDE9FE"/>
+    <circle cx="462" cy="316" r="10" fill="#B8FF3C"/>
+    <!-- Minimal typographic specimen bars -->
+    <rect x="330" y="456" width="210" height="14" rx="7" fill="#0F172A" fill-opacity="0.85"/>
+    <rect x="360" y="488" width="150" height="8" rx="4" fill="#4C1D95" fill-opacity="0.45"/>
+    <rect x="385" y="592" width="100" height="6" rx="3" fill="#4C1D95" fill-opacity="0.35"/>
+
+    <!-- Metallic iridescent brand seal -->
+    <circle cx="795" cy="275" r="118" fill="url(#discGrad)" opacity="0.92"/>
+    <circle cx="795" cy="275" r="82" fill="#0A0E1A" fill-opacity="0.82"/>
+    <path d="M768 275L795 232L822 275L795 318L768 275Z" stroke="#B8FF3C" stroke-width="4" fill="none"/>
+    <circle cx="795" cy="275" r="12" fill="#FFFFFF"/>
+
+    <!-- Coral accent stationery card -->
+    <g transform="rotate(-6 750 530)">
+      <rect x="520" y="385" width="440" height="275" rx="24" fill="url(#coralCard)"/>
+      <rect x="546" y="411" width="388" height="223" rx="14" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+      <circle cx="595" cy="456" r="18" fill="#0A0E1A"/>
+      <circle cx="622" cy="456" r="18" fill="#FFFFFF" fill-opacity="0.9"/>
+      <rect x="577" y="546" width="185" height="12" rx="6" fill="#0A0E1A" fill-opacity="0.85"/>
+      <rect x="577" y="572" width="120" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.75"/>
+      <rect x="822" y="554" width="82" height="28" rx="14" fill="#0A0E1A" fill-opacity="0.9"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumenflux Studio — Future-Ready Creative Digital Agency</title>
+  <meta
+    name="description"
+    content="Lumenflux is a future-ready creative studio crafting bold digital brands, flagship web experiences, and high-craft product interfaces."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Typography: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Indices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scrollProgressBar"></span>
+  </div>
+
+  <!-- Skip Navigation Link for Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand-logo" aria-label="Lumenflux Studio home">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#navBrandGrad)" />
+            <path d="M11 9H15.5V22.5H24.5V27H11V9Z" fill="#FFFFFF" />
+            <circle cx="24" cy="12" r="3.5" fill="#B8FF3C" />
+            <defs>
+              <linearGradient id="navBrandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563EB" />
+                <stop offset="55%" stop-color="#7C3AED" />
+                <stop offset="100%" stop-color="#FF6B4A" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-logo__text">Lumenflux<span class="brand-logo__dot">.</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="primary-nav__list">
+          <li><a href="#work" class="primary-nav__link" data-nav-link="work">Work</a></li>
+          <li><a href="#services" class="primary-nav__link" data-nav-link="services">Services</a></li>
+          <li><a href="#team" class="primary-nav__link" data-nav-link="team">Team</a></li>
+          <li><a href="#faq" class="primary-nav__link" data-nav-link="faq">FAQ</a></li>
+          <li><a href="#testimonials" class="primary-nav__link" data-nav-link="testimonials">Reviews</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button
+          type="button"
+          class="btn btn--lime btn--sm"
+          data-open-brief
+        >
+          <span>Start a Project</span>
+          <svg class="btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-drawer__backdrop" data-close-drawer></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top">
+        <span class="brand-logo__text">Lumenflux<span class="brand-logo__dot">.</span></span>
+        <button
+          type="button"
+          class="icon-btn"
+          id="menuClose"
+          aria-label="Close navigation menu"
+          data-close-drawer
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Mobile links">
+        <a href="#work" class="mobile-drawer__link" data-drawer-link><span>01</span>Selected Work</a>
+        <a href="#services" class="mobile-drawer__link" data-drawer-link><span>02</span>Capabilities</a>
+        <a href="#team" class="mobile-drawer__link" data-drawer-link><span>03</span>Creative Team</a>
+        <a href="#faq" class="mobile-drawer__link" data-drawer-link><span>04</span>Questions</a>
+        <a href="#testimonials" class="mobile-drawer__link" data-drawer-link><span>05</span>Client Stories</a>
+      </nav>
+
+      <div class="mobile-drawer__footer">
+        <button type="button" class="btn btn--primary btn--full" data-open-brief data-close-drawer>
+          Launch Your Project Brief
+        </button>
+        <p class="mobile-drawer__meta">San Francisco &bull; Tokyo &bull; Remote Worldwide</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="hero" id="hero">
+      <!-- Ambient Aurora & Geometric Decorations -->
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="hero__orb hero__orb--blue"></div>
+        <div class="hero__orb hero__orb--purple"></div>
+        <div class="hero__orb hero__orb--coral"></div>
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__content" data-reveal="up">
+          <div class="hero__badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Q1 / Q2 Studio Availability Open</span>
+          </div>
+
+          <h1 class="hero__title">
+            Design Beyond
+            <span class="text-gradient">Tomorrow&rsquo;s Edge.</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Lumenflux is a future-ready creative studio fusing expressive brand systems,
+            spatial web engineering, and conversion-focused UI/UX for category-defining teams.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#work" class="btn btn--primary btn--lg">
+              <span>Explore Selected Work</span>
+              <svg class="btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn--glass btn--lg" data-open-brief>
+              <span>Book Discovery Sprint</span>
+            </button>
+          </div>
+
+          <div class="hero__highlights">
+            <div class="hero__highlight-item">
+              <span class="hero__highlight-kicker">48h</span>
+              <span class="hero__highlight-label">Interactive Prototypes</span>
+            </div>
+            <span class="hero__divider" aria-hidden="true"></span>
+            <div class="hero__highlight-item">
+              <span class="hero__highlight-kicker">99.4</span>
+              <span class="hero__highlight-label">Avg. Lighthouse Score</span>
+            </div>
+            <span class="hero__divider" aria-hidden="true"></span>
+            <div class="hero__highlight-item">
+              <span class="hero__highlight-kicker">38+</span>
+              <span class="hero__highlight-label">Global Design Honors</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal="scale">
+          <div class="hero-stage">
+            <div class="hero-stage__frame">
+              <img
+                src="assets/images/hero-visual.jpg"
+                alt="Iridescent 3D glass ribbon sculpture representing Lumenflux digital craftsmanship"
+                class="hero-stage__img"
+                width="1280"
+                height="720"
+              />
+              <div class="hero-stage__gloss" aria-hidden="true"></div>
+            </div>
+
+            <!-- Floating Interactive Studio Chips -->
+            <div class="float-chip float-chip--top" aria-hidden="true">
+              <span class="float-chip__pill">LIVE</span>
+              <div>
+                <strong>Spatial Design Systems</strong>
+                <span>WebGL &bull; Motion &bull; Craft</span>
+              </div>
+            </div>
+
+            <div class="float-chip float-chip--bottom" aria-hidden="true">
+              <div class="float-chip__avatars">
+                <span>EV</span>
+                <span>MC</span>
+                <span>ST</span>
+              </div>
+              <div>
+                <strong>Senior-Only Pod</strong>
+                <span>Direct founder collaboration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           TRUSTED BRANDS STRIP
+           ========================================================= -->
+      <div class="brands-strip" id="brands">
+        <div class="container">
+          <p class="brands-strip__label">Trusted by ambitious product teams shaping what&rsquo;s next</p>
+          <ul class="brands-strip__list" aria-label="Trusted partner brands">
+            <li class="brand-item">
+              <svg class="brand-item__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 3L25 23H3L14 3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                <circle cx="14" cy="17" r="3" fill="currentColor" />
+              </svg>
+              <span>AetherPay</span>
+            </li>
+            <li class="brand-item">
+              <svg class="brand-item__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="9" height="9" rx="2.5" stroke="currentColor" stroke-width="2.2" />
+                <rect x="15" y="15" width="9" height="9" rx="2.5" stroke="currentColor" stroke-width="2.2" />
+                <circle cx="19.5" cy="8.5" r="4.5" fill="currentColor" />
+              </svg>
+              <span>Kinetiq AI</span>
+            </li>
+            <li class="brand-item">
+              <svg class="brand-item__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M4 18C9 8 19 8 24 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M8 21C11 14 17 14 20 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span>Veloce Cloud</span>
+            </li>
+            <li class="brand-item">
+              <svg class="brand-item__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="9" stroke="currentColor" stroke-width="2.2" />
+                <path d="M14 5V23M5 14H23" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <span>Solara Labs</span>
+            </li>
+            <li class="brand-item">
+              <svg class="brand-item__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <polygon points="14,3 24,9 24,19 14,25 4,19 4,9" stroke="currentColor" stroke-width="2.2" />
+                <circle cx="14" cy="14" r="3.5" fill="currentColor" />
+              </svg>
+              <span>Orbital OS</span>
+            </li>
+            <li class="brand-item">
+              <svg class="brand-item__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M6 20L14 6L22 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9.5 14H18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span>NexaBio</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           STATISTICS BAND
+           ========================================================= -->
+      <section class="stats-band" id="stats" aria-label="Studio performance statistics">
+        <div class="container">
+          <div class="stats-grid">
+            <article class="stat-card" data-reveal="up">
+              <span class="stat-card__index">01</span>
+              <div class="stat-card__value">
+                <span class="counter" data-target="240" data-suffix="+">0</span>
+              </div>
+              <h2 class="stat-card__label">Projects Completed</h2>
+              <p class="stat-card__note">Shipped across SaaS, fintech, AI, and luxury commerce.</p>
+            </article>
+
+            <article class="stat-card" data-reveal="up" data-delay="1">
+              <span class="stat-card__index">02</span>
+              <div class="stat-card__value">
+                <span class="counter" data-target="98" data-suffix="%">0</span>
+              </div>
+              <h2 class="stat-card__label">Happy Clients</h2>
+              <p class="stat-card__note">Long-term partnerships built on measurable ROI.</p>
+            </article>
+
+            <article class="stat-card" data-reveal="up" data-delay="2">
+              <span class="stat-card__index">03</span>
+              <div class="stat-card__value">
+                <span class="counter" data-target="12" data-suffix="+">0</span>
+              </div>
+              <h2 class="stat-card__label">Years of Experience</h2>
+              <p class="stat-card__note">Senior directors leading every pixel and line of code.</p>
+            </article>
+
+            <article class="stat-card" data-reveal="up" data-delay="3">
+              <span class="stat-card__index">04</span>
+              <div class="stat-card__value">
+                <span class="counter" data-target="1400" data-suffix="+">0</span>
+              </div>
+              <h2 class="stat-card__label">Creative Ideas Delivered</h2>
+              <p class="stat-card__note">Brand systems, prototypes, and motion concepts launched.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         SELECTED WORK / PORTFOLIO SECTION
+         ========================================================= -->
+    <section class="section section--light work-section" id="work">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal="up">
+          <div>
+            <span class="eyebrow">Selected Work</span>
+            <h2 class="section-title">Flagship Digital Products &amp; Identities</h2>
+          </div>
+          <div class="section-header__aside">
+            <p class="section-lead">
+              Every engagement blends crisp strategic positioning with tactile visual storytelling
+              and resilient frontend architecture.
+            </p>
+            <div class="filter-tabs" role="tablist" aria-label="Filter portfolio projects">
+              <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All Work</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="uiux">UI/UX</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="branding">Branding</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="web">Web &amp; 3D</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- Project 1: Wide Feature Card -->
+          <article class="project-card project-card--wide" data-category="uiux" data-project-id="aetherpay" data-reveal="up">
+            <div class="project-card__media">
+              <img
+                src="assets/images/project-fintech.jpg"
+                alt="AetherPay multi-currency treasury dashboard and mobile application interface"
+                loading="lazy"
+                width="1200"
+                height="900"
+              />
+              <div class="project-card__scrim"></div>
+              <div class="project-card__tags">
+                <span class="tag tag--lime">UI/UX Design</span>
+                <span class="tag tag--glass">Fintech</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__year">2026</span>
+                <span class="project-card__metric">+142% Onboarding Conversion</span>
+              </div>
+              <h3 class="project-card__title">AetherPay — Autonomous Treasury OS</h3>
+              <p class="project-card__desc">
+                Reimagined cross-border liquidity workflows with real-time predictive charts and
+                sub-second mobile approvals for global finance teams.
+              </p>
+              <button type="button" class="project-card__cta" data-view-project="aetherpay">
+                <span>View Case Study</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: Medium Card -->
+          <article class="project-card" data-category="web" data-project-id="kinetiq" data-reveal="up" data-delay="1">
+            <div class="project-card__media">
+              <img
+                src="assets/images/project-ai.jpg"
+                alt="Kinetiq AI obsidian workspace interface displaying live neural orchestration nodes"
+                loading="lazy"
+                width="1200"
+                height="900"
+              />
+              <div class="project-card__scrim"></div>
+              <div class="project-card__tags">
+                <span class="tag tag--lime">Web &amp; 3D</span>
+                <span class="tag tag--glass">AI Platform</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__year">2026</span>
+                <span class="project-card__metric">4.2x Enterprise Demo Lift</span>
+              </div>
+              <h3 class="project-card__title">Kinetiq AI — Neural Studio Canvas</h3>
+              <p class="project-card__desc">
+                Interactive node-graph web application and brand launchpad engineered for zero-latency
+                model orchestration.
+              </p>
+              <button type="button" class="project-card__cta" data-view-project="kinetiq">
+                <span>View Case Study</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: Medium Card -->
+          <article class="project-card" data-category="branding" data-project-id="solara" data-reveal="up" data-delay="2">
+            <div class="project-card__media">
+              <img
+                src="assets/images/project-brand.svg"
+                alt="Solara Labs tactile lavender packaging monolith, coral identity card, and iridescent emblem"
+                loading="lazy"
+                width="1200"
+                height="900"
+              />
+              <div class="project-card__scrim"></div>
+              <div class="project-card__tags">
+                <span class="tag tag--lime">Brand Identity</span>
+                <span class="tag tag--glass">Clean Tech</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__year">2025</span>
+                <span class="project-card__metric">$38M Series B Launch</span>
+              </div>
+              <h3 class="project-card__title">Solara Labs — Modular Brand Architecture</h3>
+              <p class="project-card__desc">
+                Complete visual identity, custom monogram geometry, tactile packaging, and digital
+                design tokens for a next-gen energy startup.
+              </p>
+              <button type="button" class="project-card__cta" data-view-project="solara">
+                <span>View Case Study</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4: Wide Feature Card -->
+          <article class="project-card project-card--wide" data-category="web" data-project-id="orbital" data-reveal="up">
+            <div class="project-card__media">
+              <img
+                src="assets/images/project-spatial.jpg"
+                alt="Orbital OS curved panoramic glass spatial computing installation"
+                loading="lazy"
+                width="1280"
+                height="720"
+              />
+              <div class="project-card__scrim"></div>
+              <div class="project-card__tags">
+                <span class="tag tag--lime">Digital Experience</span>
+                <span class="tag tag--glass">Spatial Web</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__year">2026</span>
+                <span class="project-card__metric">Awwwards Site of the Day</span>
+              </div>
+              <h3 class="project-card__title">Orbital OS — Panoramic Spatial Showcase</h3>
+              <p class="project-card__desc">
+                Bespoke interactive product theater combining fluid glassmorphism shaders, kinetic
+                typography, and hardware-accelerated scroll choreography.
+              </p>
+              <button type="button" class="project-card__cta" data-view-project="orbital">
+                <span>View Case Study</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SERVICES SECTION
+         ========================================================= -->
+    <section class="section section--lavender services-section" id="services">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal="up">
+          <div>
+            <span class="eyebrow">Capabilities</span>
+            <h2 class="section-title">Precision Craft Across Four Disciplines</h2>
+          </div>
+          <p class="section-lead">
+            From foundational identity systems to production frontend builds, every deliverable is
+            engineered to perform cleanly and stand apart visually.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card service-card--blue" data-reveal="up">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect x="4" y="5" width="24" height="16" rx="3" stroke="currentColor" stroke-width="2" />
+                  <path d="M10 26H22M16 21V26" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="12" cy="13" r="2.5" fill="currentColor" />
+                  <path d="M17 11H23M17 15H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="service-card__num">01</span>
+            </div>
+            <h3 class="service-card__title">UI/UX Design</h3>
+            <p class="service-card__desc">
+              Human-centered product architecture, interactive design systems, and friction-free user
+              journeys validated by rapid prototyping.
+            </p>
+            <ul class="service-card__list">
+              <li>Design Systems &amp; Tokens</li>
+              <li>SaaS &amp; Mobile Product UX</li>
+              <li>Interactive Figma Prototypes</li>
+            </ul>
+            <button type="button" class="service-card__btn" data-open-brief data-service="UI/UX Design">
+              <span>Request UI/UX Sprint</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </article>
+
+          <article class="service-card service-card--purple" data-reveal="up" data-delay="1">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M11 10L5 16L11 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M21 10L27 16L21 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M18 7L14 25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="service-card__num">02</span>
+            </div>
+            <h3 class="service-card__title">Web Development</h3>
+            <p class="service-card__desc">
+              Semantic, ultra-fast frontend engineering built with modern CSS architecture,
+              accessible interactions, and 99+ Core Web Vitals.
+            </p>
+            <ul class="service-card__list">
+              <li>Custom Theme Engineering</li>
+              <li>Responsive &amp; Accessible Code</li>
+              <li>Performance Optimization</li>
+            </ul>
+            <button type="button" class="service-card__btn" data-open-brief data-service="Web Development">
+              <span>Scope Engineering Build</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </article>
+
+          <article class="service-card service-card--coral" data-reveal="up" data-delay="2">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M16 4L27 11L16 18L5 11L16 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M5 17L16 24L27 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M5 22L16 29L27 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="service-card__num">03</span>
+            </div>
+            <h3 class="service-card__title">Brand Identity</h3>
+            <p class="service-card__desc">
+              Distinctive visual languages, typography direction, color ecosystems, and verbal
+              positioning designed to own your market niche.
+            </p>
+            <ul class="service-card__list">
+              <li>Logo Marks &amp; Guidelines</li>
+              <li>Visual Art Direction</li>
+              <li>Launch Campaign Kits</li>
+            </ul>
+            <button type="button" class="service-card__btn" data-open-brief data-service="Brand Identity">
+              <span>Shape Brand Identity</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </article>
+
+          <article class="service-card service-card--lime" data-reveal="up" data-delay="3">
+            <div class="service-card__top">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2" />
+                  <path d="M16 6C19.5 9.5 19.5 22.5 16 26C12.5 22.5 12.5 9.5 16 6Z" stroke="currentColor" stroke-width="2" />
+                  <path d="M6.5 16H25.5" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </div>
+              <span class="service-card__num">04</span>
+            </div>
+            <h3 class="service-card__title">Digital Experience</h3>
+            <p class="service-card__desc">
+              Memorable micro-interactions, scroll choreography, and immersive product storytelling
+              that turn passive visitors into advocates.
+            </p>
+            <ul class="service-card__list">
+              <li>Motion Choreography</li>
+              <li>Interactive Storytelling</li>
+              <li>Conversion Landing Pages</li>
+            </ul>
+            <button type="button" class="service-card__btn" data-open-brief data-service="Digital Experience">
+              <span>Design Flagship Launch</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CREATIVE TEAM SECTION
+         ========================================================= -->
+    <section class="section section--white team-section" id="team">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal="up">
+          <span class="eyebrow">Creative Collective</span>
+          <h2 class="section-title">Senior Minds Behind Every Pixel</h2>
+          <p class="section-lead">
+            No junior handoffs. You work directly with founding directors and specialist leads who
+            craft, test, and ship your product side by side.
+          </p>
+        </div>
+
+        <!-- Leadership Principals (Editorial Photography) -->
+        <div class="team-principals">
+          <article class="team-card team-card--principal" data-reveal="up">
+            <div class="team-card__media">
+              <img
+                src="assets/images/team-elena.jpg"
+                alt="Elena Vance, Co-Founder and Creative Director at Lumenflux Studio"
+                loading="lazy"
+                width="900"
+                height="1120"
+              />
+              <span class="team-card__badge">Co-Founder</span>
+            </div>
+            <div class="team-card__body">
+              <div class="team-card__header">
+                <div>
+                  <h3 class="team-card__name">Elena Vance</h3>
+                  <p class="team-card__role">Creative Director</p>
+                </div>
+                <div class="team-card__socials">
+                  <a href="#contact" class="social-pill" aria-label="Connect with Elena Vance" data-open-brief>Portfolio</a>
+                </div>
+              </div>
+              <p class="team-card__bio">
+                Former design lead for European fintech unicorns. Obsessed with editorial
+                typography, tactile surfaces, and high-conversion brand systems.
+              </p>
+            </div>
+          </article>
+
+          <article class="team-card team-card--principal" data-reveal="up" data-delay="1">
+            <div class="team-card__media">
+              <img
+                src="assets/images/team-marcus.jpg"
+                alt="Marcus Chen, Co-Founder and Lead Frontend Architect at Lumenflux Studio"
+                loading="lazy"
+                width="900"
+                height="1120"
+              />
+              <span class="team-card__badge">Co-Founder</span>
+            </div>
+            <div class="team-card__body">
+              <div class="team-card__header">
+                <div>
+                  <h3 class="team-card__name">Marcus Chen</h3>
+                  <p class="team-card__role">Lead Frontend Architect</p>
+                </div>
+                <div class="team-card__socials">
+                  <a href="#contact" class="social-pill" aria-label="Connect with Marcus Chen" data-open-brief>Architecture</a>
+                </div>
+              </div>
+              <p class="team-card__bio">
+                Frontend systems specialist focused on zero-bloat CSS architecture, buttery 60fps
+                interactions, and inclusive WCAG accessibility.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Specialist Lab Leads (Architectural Studio Pods) -->
+        <div class="team-labs">
+          <article class="lab-card" data-reveal="up" data-delay="1">
+            <div class="lab-card__visual">
+              <img
+                src="assets/images/team-sora.svg"
+                alt="Abstract motion emblem representing Sora Takahashi's Motion and 3D Lab"
+                loading="lazy"
+                width="600"
+                height="420"
+              />
+            </div>
+            <div class="lab-card__content">
+              <span class="lab-card__tag">Motion &amp; 3D Lab</span>
+              <h3 class="lab-card__name">Sora Takahashi</h3>
+              <p class="lab-card__role">Motion &amp; Interactive Lead &bull; Tokyo</p>
+              <p class="lab-card__bio">
+                Directs kinetic brand identities, spatial web choreography, and tactile micro-physics
+                that make digital interfaces feel alive.
+              </p>
+            </div>
+          </article>
+
+          <article class="lab-card" data-reveal="up" data-delay="2">
+            <div class="lab-card__visual">
+              <img
+                src="assets/images/team-aria.svg"
+                alt="Geometric prism artwork representing Aria Kapoor's Brand Strategy Lab"
+                loading="lazy"
+                width="600"
+                height="420"
+              />
+            </div>
+            <div class="lab-card__content">
+              <span class="lab-card__tag">Strategy &amp; Systems Lab</span>
+              <h3 class="lab-card__name">Aria Kapoor</h3>
+              <p class="lab-card__role">Principal Brand Strategist &bull; San Francisco</p>
+              <p class="lab-card__bio">
+                Translates complex deep-tech and AI product narratives into crystal-clear positioning,
+                messaging frameworks, and scalable identity tokens.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FAQ SECTION
+         ========================================================= -->
+    <section class="section section--lavender faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header section-header--center" data-reveal="up">
+          <span class="eyebrow">Clarity First</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-lead">
+            Straightforward answers on how we scope, collaborate, and deliver future-ready studio engagements.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item is-open" data-reveal="up">
+            <button
+              type="button"
+              class="faq-item__trigger"
+              aria-expanded="true"
+              aria-controls="faq-panel-1"
+              id="faq-trigger-1"
+            >
+              <span class="faq-item__question">How quickly can we kick off a new website or brand engagement?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1">
+              <div class="faq-item__answer">
+                <p>
+                  Most discovery sprints begin within 5 business days of alignment. We open with a
+                  focused architecture workshop, deliver an interactive visual direction prototype
+                  within the first week, and ship production-ready builds in 3 to 6 weeks depending
+                  on scope.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-reveal="up">
+            <button
+              type="button"
+              class="faq-item__trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-2"
+              id="faq-trigger-2"
+            >
+              <span class="faq-item__question">Do you deliver custom frontend code or only Figma mockups?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2">
+              <div class="faq-item__answer">
+                <p>
+                  Both. You can engage us purely for UI/UX and design systems, or partner end-to-end
+                  for clean semantic HTML, modular CSS design tokens, accessible JavaScript
+                  interactions, and deployment-ready theme packages.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-reveal="up">
+            <button
+              type="button"
+              class="faq-item__trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-3"
+              id="faq-trigger-3"
+            >
+              <span class="faq-item__question">What makes Lumenflux different from traditional creative agencies?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3">
+              <div class="faq-item__answer">
+                <p>
+                  We operate as a senior-only studio pod rather than a multi-layered agency. The
+                  designers and frontend architects presenting your strategy are the exact same
+                  craftsmen designing every view and refining every micro-interaction.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-reveal="up">
+            <button
+              type="button"
+              class="faq-item__trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-4"
+              id="faq-trigger-4"
+            >
+              <span class="faq-item__question">How do you ensure accessibility and mobile performance?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4">
+              <div class="faq-item__answer">
+                <p>
+                  Accessibility and speed are baked into our foundation—not bolted on afterward. We
+                  verify keyboard navigation, ARIA states, contrast ratios, reduced-motion rules,
+                  and responsive viewport ergonomics before final handoff.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-reveal="up">
+            <button
+              type="button"
+              class="faq-item__trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-5"
+              id="faq-trigger-5"
+            >
+              <span class="faq-item__question">Can we book an ongoing design &amp; engineering retainer after launch?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__panel" id="faq-panel-5" role="region" aria-labelledby="faq-trigger-5">
+              <div class="faq-item__answer">
+                <p>
+                  Yes. Over 80% of our partners stay on a flexible monthly studio retainer for
+                  feature launches, conversion experiments, new product surfaces, and continuous
+                  design system evolution.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TESTIMONIALS SLIDER SECTION
+         ========================================================= -->
+    <section class="section section--navy testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header section-header--split testimonials-header" data-reveal="up">
+          <div>
+            <span class="eyebrow eyebrow--lime">Client Voices</span>
+            <h2 class="section-title section-title--light">Proof Written in Partner Growth</h2>
+          </div>
+
+          <div class="slider-controls" aria-label="Testimonial slider controls">
+            <button type="button" class="slider-btn" id="prevTestimonial" aria-label="Previous testimonial">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="slider-btn" id="nextTestimonial" aria-label="Next testimonial">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="testimonial-slider" id="testimonialSlider" role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="testimonial-track" id="testimonialTrack">
+            <article class="testimonial-card" aria-roledescription="slide">
+              <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <blockquote class="testimonial-card__quote">
+                &ldquo;Lumenflux transformed our complex treasury product into an effortless,
+                category-leading interface. Within six weeks of relaunching, enterprise demo
+                conversions jumped 142% and investors called out our brand craft immediately.&rdquo;
+              </blockquote>
+              <div class="testimonial-card__footer">
+                <div class="testimonial-card__avatar" aria-hidden="true">DR</div>
+                <div>
+                  <h3 class="testimonial-card__author">Daniel Reyes</h3>
+                  <p class="testimonial-card__role">VP of Product, AetherPay</p>
+                </div>
+                <span class="testimonial-card__tag">UI/UX &amp; Web</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card" aria-roledescription="slide">
+              <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <blockquote class="testimonial-card__quote">
+                &ldquo;Rarely do you find a studio where artistic ambition and clean engineering live
+                under one roof. Marcus and Elena delivered a blazing-fast frontend theme that scored
+                99 across Lighthouse while looking like a museum piece.&rdquo;
+              </blockquote>
+              <div class="testimonial-card__footer">
+                <div class="testimonial-card__avatar testimonial-card__avatar--purple" aria-hidden="true">NK</div>
+                <div>
+                  <h3 class="testimonial-card__author">Nadia Kowalski</h3>
+                  <p class="testimonial-card__role">Co-Founder &amp; CEO, Kinetiq AI</p>
+                </div>
+                <span class="testimonial-card__tag">Brand &amp; Launch</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card" aria-roledescription="slide">
+              <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <blockquote class="testimonial-card__quote">
+                &ldquo;From our Series B identity system to interactive product tours, Lumenflux
+                gave Solara Labs unmistakable visual authority. Every sprint was structured,
+                transparent, and genuinely collaborative.&rdquo;
+              </blockquote>
+              <div class="testimonial-card__footer">
+                <div class="testimonial-card__avatar testimonial-card__avatar--coral" aria-hidden="true">SL</div>
+                <div>
+                  <h3 class="testimonial-card__author">Sophia Lindqvist</h3>
+                  <p class="testimonial-card__role">Head of Brand, Solara Labs</p>
+                </div>
+                <span class="testimonial-card__tag">Brand Identity</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card" aria-roledescription="slide">
+              <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <blockquote class="testimonial-card__quote">
+                &ldquo;Our spatial showcase won industry awards in its very first week live—and more
+                importantly, cut developer onboarding time in half thanks to Lumenflux&rsquo;s
+                crystal-clear UX hierarchy.&rdquo;
+              </blockquote>
+              <div class="testimonial-card__footer">
+                <div class="testimonial-card__avatar testimonial-card__avatar--lime" aria-hidden="true">TH</div>
+                <div>
+                  <h3 class="testimonial-card__author">Tariq Hassan</h3>
+                  <p class="testimonial-card__role">Chief Design Officer, Orbital OS</p>
+                </div>
+                <span class="testimonial-card__tag">Digital Experience</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="slider-dots" id="sliderDots" aria-label="Choose testimonial slide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FINAL CTA SECTION
+         ========================================================= -->
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-banner" data-reveal="scale">
+          <div class="cta-banner__shapes" aria-hidden="true">
+            <span class="cta-shape cta-shape--one"></span>
+            <span class="cta-shape cta-shape--two"></span>
+          </div>
+
+          <span class="eyebrow eyebrow--light">Let&rsquo;s Create Together</span>
+          <h2 class="cta-banner__title">Ready to Build Something Unforgettable?</h2>
+          <p class="cta-banner__subtitle">
+            Tell us what you&rsquo;re launching next. We&rsquo;ll reply within 24 hours with a
+            tailored scope, timeline, and creative perspective.
+          </p>
+
+          <div class="cta-banner__actions">
+            <button type="button" class="btn btn--dark btn--lg" data-open-brief>
+              <span>Launch Project Inquiry</span>
+              <svg class="btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <button type="button" class="btn btn--outline-light btn--lg" id="copyEmailBtn" data-email="hello@lumenflux.studio">
+              <span id="copyEmailLabel">Copy hello@lumenflux.studio</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="brand-logo" aria-label="Back to Lumenflux top">
+            <span class="brand-logo__mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <rect width="36" height="36" rx="10" fill="url(#footerBrandGrad)" />
+                <path d="M11 9H15.5V22.5H24.5V27H11V9Z" fill="#FFFFFF" />
+                <circle cx="24" cy="12" r="3.5" fill="#B8FF3C" />
+                <defs>
+                  <linearGradient id="footerBrandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2563EB" />
+                    <stop offset="55%" stop-color="#7C3AED" />
+                    <stop offset="100%" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="brand-logo__text">Lumenflux<span class="brand-logo__dot">.</span></span>
+          </a>
+          <p class="footer-brand__desc">
+            A future-ready creative studio designing expressive brand systems, interactive web
+            experiences, and high-craft digital products.
+          </p>
+          <div class="footer-socials" aria-label="Social media">
+            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Lumenflux on Dribbble">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                <path d="M8.5 4.2C11.8 8.3 13.7 13.2 14.8 20.5M3.5 11.2C8.8 11.2 14.5 9.9 19.2 6.8M4.8 17.2C9.5 13.6 15.1 12.6 20.8 13.8" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Lumenflux on GitHub">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 19C4.5 20.3 4.5 16.5 3 16M15 21V17.5C15 16.5 15.1 16.1 14.5 15.5C17.3 15.2 20 14.1 20 9.5C20 8.2 19.5 7 18.7 6.1C19 5.2 19 4.1 18.5 3.2C18.5 3.2 17.5 2.9 15 4.5C13 4 11 4 9 4.5C6.5 2.9 5.5 3.2 5.5 3.2C5 4.1 5 5.2 5.3 6.1C4.5 7 4 8.2 4 9.5C4 14.1 6.7 15.2 9.5 15.5C8.9 16.1 8.9 16.7 9 17.5V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Lumenflux on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.8" />
+                <path d="M8 11V17M8 8V8.01M12 17V13C12 11.7 13 11 14 11C15 11 16 11.7 16 13V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#work">Selected Work</a></li>
+            <li><a href="#services">Capabilities</a></li>
+            <li><a href="#team">Creative Team</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#testimonials">Client Stories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Studios</h3>
+          <ul class="footer-contact">
+            <li>
+              <span>Email</span>
+              <a href="mailto:hello@lumenflux.studio">hello@lumenflux.studio</a>
+            </li>
+            <li>
+              <span>San Francisco</span>
+              <p>548 Market St, Suite 420</p>
+            </li>
+            <li>
+              <span>Tokyo</span>
+              <p>Shibuya Scramble Sq 14F</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-newsletter">
+          <h3 class="footer-col__title">Studio Dispatch</h3>
+          <p class="footer-newsletter__copy">
+            Monthly notes on interaction design, frontend architecture, and fresh studio releases.
+          </p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="newsletterEmail"
+              name="email"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required
+            />
+            <button type="submit" class="btn btn--lime btn--sm">Join</button>
+          </form>
+          <p class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Lumenflux Studio LLC. All rights reserved.</p>
+        <div class="footer-bottom__links">
+          <a href="#contact" data-open-brief>Book a Call</a>
+          <a href="#hero">Back to Top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back-to-Top Floating Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Scroll back to top">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- =========================================================
+       CASE STUDY QUICK-VIEW MODAL
+       ========================================================= -->
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal__backdrop" data-close-modal="projectModal"></div>
+    <div class="modal__dialog modal__dialog--wide">
+      <button type="button" class="modal__close icon-btn" aria-label="Close case study" data-close-modal="projectModal">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="case-study" id="projectModalBody">
+        <div class="case-study__media">
+          <img alt="" id="projectModalImg" />
+        </div>
+        <div class="case-study__content">
+          <span class="eyebrow" id="projectModalCategory">Category</span>
+          <h3 class="case-study__title" id="projectModalTitle">Project Title</h3>
+          <p class="case-study__summary" id="projectModalSummary"></p>
+          <div class="case-study__stats">
+            <div>
+              <span>Impact</span>
+              <strong id="projectModalImpact"></strong>
+            </div>
+            <div>
+              <span>Timeline</span>
+              <strong id="projectModalTimeline"></strong>
+            </div>
+          </div>
+          <div class="case-study__deliverables">
+            <h4>Deliverables</h4>
+            <ul id="projectModalDeliverables"></ul>
+          </div>
+          <button type="button" class="btn btn--primary" id="projectModalCta">
+            <span>Start a Similar Project</span>
+            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE PROJECT BRIEF MODAL
+       ========================================================= -->
+  <div class="modal" id="briefModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle">
+    <div class="modal__backdrop" data-close-modal="briefModal"></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close icon-btn" aria-label="Close project brief form" data-close-modal="briefModal">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="brief-modal__header">
+        <span class="eyebrow">Start a Conversation</span>
+        <h3 class="brief-modal__title" id="briefModalTitle">Tell Us About Your Vision</h3>
+        <p class="brief-modal__subtitle">Select your focus area and leave a short note—our principals respond within one business day.</p>
+      </div>
+
+      <form class="brief-form" id="briefForm" novalidate>
+        <div class="brief-form__group">
+          <span class="brief-form__label">Primary Focus</span>
+          <div class="brief-chips" role="group" aria-label="Select service focus">
+            <button type="button" class="brief-chip is-selected" data-brief-service="UI/UX Design">UI/UX Design</button>
+            <button type="button" class="brief-chip" data-brief-service="Web Development">Web Development</button>
+            <button type="button" class="brief-chip" data-brief-service="Brand Identity">Brand Identity</button>
+            <button type="button" class="brief-chip" data-brief-service="Digital Experience">Digital Experience</button>
+          </div>
+          <input type="hidden" id="briefServiceInput" name="service" value="UI/UX Design" />
+        </div>
+
+        <div class="brief-form__row">
+          <div class="brief-form__field">
+            <label for="briefName">Your Name</label>
+            <input type="text" id="briefName" name="name" placeholder="Alex Morgan" required />
+          </div>
+          <div class="brief-form__field">
+            <label for="briefEmail">Work Email</label>
+            <input type="email" id="briefEmail" name="email" placeholder="alex@company.com" required />
+          </div>
+        </div>
+
+        <div class="brief-form__field">
+          <label for="briefNotes">Project Goals &amp; Timeline</label>
+          <textarea id="briefNotes" name="notes" rows="3" placeholder="Launching a flagship web experience in Q2..." required></textarea>
+        </div>
+
+        <div class="brief-form__actions">
+          <button type="submit" class="btn btn--primary btn--full">Send Studio Brief</button>
+        </div>
+        <p class="brief-form__feedback" id="briefFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

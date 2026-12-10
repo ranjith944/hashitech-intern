@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <defs>
+    <linearGradient id="soraBg" x1="0" y1="0" x2="600" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111729"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="soraOrb" x1="180" y1="70" x2="420" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B4A"/>
+      <stop offset="55%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#soraBg)"/>
+  <circle cx="300" cy="210" r="165" stroke="#FFFFFF" stroke-opacity="0.08" stroke-dasharray="6 8"/>
+  <circle cx="300" cy="210" r="115" fill="url(#soraOrb)" opacity="0.22"/>
+  <path d="M210 210C210 155 255 110 310 110C365 110 410 155 410 210C410 265 365 310 310 310" stroke="url(#soraOrb)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M185 235C225 170 365 170 415 235" stroke="#B8FF3C" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="300" cy="210" r="34" fill="#0A0E1A" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="300" cy="210" r="10" fill="#B8FF3C"/>
+</svg>
